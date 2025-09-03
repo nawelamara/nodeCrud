@@ -180,3 +180,35 @@ export const getCityCount = async (_req: Request, res: Response) => {
     });
   }
 };
+/**
+ * @swagger
+ * /api/cities/all:
+ *   delete:
+ *     summary: Supprimer toutes les villes
+ *     tags: [Villes]
+ *     responses:
+ *       200:
+ *         description: Toutes les villes ont été supprimées
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: 42 villes supprimées
+ *       500:
+ *         description: Erreur serveur lors de la suppression
+ */
+export const deleteAllCities = async (_req: Request, res: Response) => {
+  try {
+    // Supprime toutes les villes, en cascade sur les tables qui les référencent
+    const deletedCount = await City.destroy({ where: {}, cascade: true, truncate: true });
+    res.status(200).json({ message: `${deletedCount} villes supprimées` });
+  } catch (error) {
+    res.status(500).json({ 
+      error: "Erreur lors de la suppression de toutes les villes", 
+      details: error 
+    });
+  }
+};
