@@ -1,3 +1,4 @@
+// models/city.ts
 import { DataTypes, Model } from "sequelize";
 import sequelize from "../config/database";
 
@@ -8,11 +9,7 @@ City.init(
     cityid: {
       type: DataTypes.INTEGER,
       primaryKey: true,
-      allowNull: false,
-      references: {
-        model: 'City',
-        key: 'cityid',
-      },
+      autoIncrement: true,   // ✅ let Postgres handle PK
     },
     countryid: {
       type: DataTypes.INTEGER,
